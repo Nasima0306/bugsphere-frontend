@@ -1,0 +1,262 @@
+<div class="bg-white rounded-xl shadow-lg p-6">
+
+    <h1 class="text-4xl font-bold text-gray-800 mb-8">
+        🐞 Bug Management
+    </h1>
+
+    <!-- Add / Edit Form -->
+
+    <div class="space-y-4 mb-8">
+
+        <input
+            type="text"
+            placeholder="Bug Title"
+            [(ngModel)]="title"
+            class="w-full border rounded-lg p-3">
+
+        <textarea
+            rows="4"
+            placeholder="Bug Description"
+            [(ngModel)]="description"
+            class="w-full border rounded-lg p-3">
+        </textarea>
+
+        <div class="grid grid-cols-3 gap-4">
+
+            <!-- Priority -->
+
+            <select
+                [(ngModel)]="priority"
+                class="border rounded-lg p-3">
+
+                <option value="LOW">LOW</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="HIGH">HIGH</option>
+
+            </select>
+
+            <!-- Severity -->
+
+            <select
+                [(ngModel)]="severity"
+                class="border rounded-lg p-3">
+
+                <option value="MINOR">MINOR</option>
+                <option value="MAJOR">MAJOR</option>
+                <option value="CRITICAL">CRITICAL</option>
+
+            </select>
+
+            <!-- Project -->
+
+            <select
+                [(ngModel)]="projectId"
+                class="border rounded-lg p-3">
+
+                <option
+                    *ngFor="let project of projects"
+                    [ngValue]="project.id">
+
+                    {{ project.projectName }}
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <button
+            *ngIf="!editing"
+            (click)="addBug()"
+            class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg">
+
+            ➕ Add Bug
+
+        </button>
+
+        <button
+            *ngIf="editing"
+            (click)="updateBug()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+
+            💾 Update Bug
+
+        </button>
+
+    </div>
+
+    <div class="overflow-x-auto">
+
+        <table class="min-w-full">
+
+            <thead class="bg-red-600 text-white">
+
+                <tr>
+
+                    <th class="px-4 py-3">Title</th>
+                    <th class="px-4 py-3">Project</th>
+                    <th class="px-4 py-3">Priority</th>
+                    <th class="px-4 py-3">Severity</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3">Assigned To</th>
+                    <th class="px-4 py-3">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr
+                    *ngFor="let bug of bugs"
+                    class="border-b hover:bg-gray-100">
+
+                    <td class="px-4 py-3">
+
+                        {{ bug.title }}
+
+                    </td>
+
+                    <td class="px-4 py-3">
+
+                        {{ bug.projectName }}
+
+                    </td>
+
+                    <td class="px-4 py-3">
+
+                        {{ bug.priority }}
+
+                    </td>
+
+                    <td class="px-4 py-3">
+
+                        {{ bug.severity }}
+
+                    </td>
+
+                    <td class="px-4 py-3">
+
+                        <select
+                            [ngModel]="bug.status"
+                            (ngModelChange)="updateStatus(bug.id,$event)"
+                            class="border rounded-lg p-2">
+
+                            <option value="OPEN">OPEN</option>
+                            <option value="ASSIGNED">ASSIGNED</option>
+                            <option value="IN_PROGRESS">IN_PROGRESS</option>
+                            <option value="RESOLVED">RESOLVED</option>
+
+                        </select>
+
+                    </td>
+
+                    <td class="px-4 py-3">
+
+                        {{ bug.assignedTo || 'Not Assigned' }}
+
+                    </td>
+                    <td class="px-4 py-3">
+
+    <div class="flex flex-col gap-2">
+
+        <!-- Edit -->
+        <button
+            (click)="editBug(bug)"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded">
+
+            ✏️ Edit
+
+        </button>
+
+        <!-- Delete -->
+        <button
+            (click)="deleteBug(bug.id)"
+            class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded">
+
+            🗑 Delete
+
+        </button>
+        <button
+    (click)="viewHistory(bug.id)"
+    class="bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-1 rounded">
+
+    📜 History
+
+</button>
+
+        <!-- Upload Attachment -->
+        <input
+            type="file"
+            (change)="onFileSelected($event, bug.id)"
+            class="border rounded-lg p-1 text-sm">
+
+        <button
+            (click)="uploadAttachment()"
+            class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded">
+
+            📎 Upload Attachment
+
+        </button>
+        <button
+    *ngIf="bug.attachment"
+    (click)="viewAttachment(bug.attachment)"
+    class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded">
+
+    📎 View Attachment
+
+</button>
+
+        <!-- Select Developer -->
+        <select
+            [(ngModel)]="selectedDeveloper"
+            class="border rounded-lg p-2">
+
+            <option [ngValue]="0">
+                Select Developer
+            </option>
+
+            <option
+                *ngFor="let user of users"
+                [ngValue]="user.id">
+
+                {{ user.name }}
+
+            </option>
+
+        </select>
+
+        <!-- Assign -->
+        <button
+            (click)="assignDeveloper(bug.id)"
+            class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded">
+
+            👨‍💻 Assign Developer
+
+        </button>
+
+    </div>
+
+</td>
+
+</tr>
+
+<tr *ngIf="bugs.length === 0">
+
+    <td
+        colspan="7"
+        class="text-center py-6 text-gray-500">
+
+        No Bugs Found
+
+    </td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>

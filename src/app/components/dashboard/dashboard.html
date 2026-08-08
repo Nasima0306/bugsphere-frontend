@@ -1,0 +1,85 @@
+<h1 class="text-3xl font-bold mb-8 text-gray-800">
+    Dashboard
+</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- Projects -->
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
+        <h2 class="text-gray-500 text-lg">📁 Projects</h2>
+        <p class="text-4xl font-bold text-blue-600 mt-3">
+            {{ projects.length }}
+        </p>
+    </div>
+
+    <!-- Total Bugs -->
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
+        <h2 class="text-gray-500 text-lg">🐞 Total Bugs</h2>
+        <p class="text-4xl font-bold text-red-500 mt-3">
+            {{ bugs.length }}
+        </p>
+    </div>
+
+    <!-- Resolved Bugs -->
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
+        <h2 class="text-gray-500 text-lg">✅ Resolved Bugs</h2>
+        <p class="text-4xl font-bold text-green-600 mt-3">
+            {{ getResolvedBugCount() }}
+        </p>
+    </div>
+
+</div>
+
+<div class="mt-10 bg-white rounded-xl shadow p-6">
+
+    <h2 class="text-2xl font-semibold mb-5">
+        Recent Bugs
+    </h2>
+
+    <table class="min-w-full">
+
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="text-left px-4 py-3">Title</th>
+                <th class="text-left px-4 py-3">Priority</th>
+                <th class="text-left px-4 py-3">Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="let bug of bugs | slice:0:5" class="border-b hover:bg-gray-50">
+
+                <td class="px-4 py-3">
+                    {{ bug.title }}
+                </td>
+
+                <td class="px-4 py-3">
+                    <span
+                        class="px-2 py-1 rounded text-white"
+                        [ngClass]="{
+                          'bg-red-500': bug.priority==='HIGH',
+                          'bg-yellow-500': bug.priority==='MEDIUM',
+                          'bg-green-500': bug.priority==='LOW'
+                        }">
+                        {{ bug.priority }}
+                    </span>
+                </td>
+
+                <td class="px-4 py-3">
+                    {{ bug.status }}
+                </td>
+
+            </tr>
+
+            <tr *ngIf="bugs.length === 0">
+                <td colspan="3" class="text-center py-6 text-gray-500">
+                    No bugs found.
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>

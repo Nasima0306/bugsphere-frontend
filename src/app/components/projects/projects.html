@@ -1,0 +1,129 @@
+<div class="bg-white rounded-xl shadow p-6">
+
+    <div class="flex justify-between items-center mb-6">
+
+        <h2 class="text-3xl font-bold text-gray-800">
+
+            📁 Project Management
+
+        </h2>
+
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 mb-8">
+
+        <input
+            type="text"
+            [(ngModel)]="projectName"
+            placeholder="Project Name"
+            class="border rounded-lg p-3">
+
+        <textarea
+            [(ngModel)]="description"
+            placeholder="Project Description"
+            rows="3"
+            class="border rounded-lg p-3">
+        </textarea>
+
+        <button
+            *ngIf="!editing"
+            (click)="addProject()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg w-48">
+
+            ➕ Add Project
+
+        </button>
+
+        <button
+            *ngIf="editing"
+            (click)="updateProject()"
+            class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg w-48">
+
+            ✏️ Update Project
+
+        </button>
+
+    </div>
+
+    <table class="min-w-full border border-gray-300">
+
+        <thead class="bg-blue-600 text-white">
+
+            <tr>
+
+                <th class="px-4 py-3">ID</th>
+
+                <th class="px-4 py-3">Project Name</th>
+
+                <th class="px-4 py-3">Description</th>
+
+                <th class="px-4 py-3">Status</th>
+
+                <th class="px-4 py-3">Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr
+                *ngFor="let project of projects"
+                class="border-b hover:bg-gray-100">
+
+                <td class="px-4 py-3">
+
+                    {{ project.id }}
+
+                </td>
+
+                <td class="px-4 py-3">
+
+                    {{ project.projectName }}
+
+                </td>
+
+                <td class="px-4 py-3">
+
+                    {{ project.description }}
+
+                </td>
+
+                <td class="px-4 py-3">
+
+                    <span
+                        class="bg-green-500 text-white px-3 py-1 rounded">
+
+                        {{ project.status }}
+
+                    </span>
+
+                </td>
+
+                <td class="px-4 py-3">
+
+                    <button
+                        (click)="editProject(project)"
+                        class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded mr-2">
+
+                        ✏️ Edit
+
+                    </button>
+
+                    <button
+                        (click)="deleteProject(project.id)"
+                        class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded">
+
+                        🗑 Delete
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
